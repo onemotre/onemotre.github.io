@@ -14,7 +14,7 @@ body {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.home {
+.home-wrap {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
@@ -123,6 +123,6 @@ nav, .links > * {
   .links .rednote { width: 34px; }
 }
 @media (max-height: 620px) {
-  .home { padding: 24px 18px 52px; }
+  .home-wrap { padding: 24px 18px 52px; }
   .links { margin: 14px 0; }
 }

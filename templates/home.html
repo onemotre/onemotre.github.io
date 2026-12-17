@@ -8,6 +8,7 @@
   {% endif %}
 {% endmacro %}
 {% block content %}
+  <div class="home-wrap">
   <main>
     <img class="avatar" src="{{ profile.avatar }}" alt="{{ profile.name }}'s avatar">
     <h1>{{ profile.name }}</h1>
@@ -30,6 +31,7 @@
     </nav>
     <p id="notice" role="status"></p>
   </main>
+  </div>
   <script>
     const notice = document.querySelector('#notice');
     const buttons = document.querySelectorAll('[data-message]');
