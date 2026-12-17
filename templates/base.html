@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} · Academic Homepage{% endblock %}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <link rel="icon" href="{{ profile.avatar }}">
+  <link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body class="{% block layout %}publication{% endblock %}">
+  {% block content %}
+    <header>
+      <a href="{{ root }}index.html">{{ profile.name }}</a>
+      <nav aria-label="Academic sections">
+        <a href="{{ root }}papers/index.html">Paper</a>
+        <a href="{{ root }}data/index.html">Data</a>
+        {% if profile.blog %}<a href="{{ profile.blog }}">Blog</a>{% endif %}
+      </nav>
+    </header>
+    <main>{% block page %}{% endblock %}</main>
+  {% endblock %}
+</body>
+</html>

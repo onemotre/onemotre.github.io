@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ entry.title }} · {{ profile.name }}{% endblock %}
+{% block page %}
+  <a href="../index.html">← {{ heading }}</a>
+  <article>
+    <h1>{{ entry.title }}</h1>
+    {% if entry.meta %}<p class="meta">{{ entry.meta }}</p>{% endif %}
+    {% if entry.links %}
+    <nav class="sections" aria-label="Resources">
+      {% for link in entry.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+    {% if entry.body %}
+      <h2>{{ 'Abstract' if section == 'papers' else 'Overview' }}</h2>
+      <div>{{ entry.body }}</div>
+    {% endif %}
+    {% if entry.image %}<figure>{{ entry.image }}</figure>{% endif %}
+    {% if entry.citation or entry.bibtex %}
+      <h2>Citation</h2>
+      {% if entry.citation %}<p>{{ entry.citation }}</p>{% endif %}
+      {% if entry.bibtex %}<pre><code>{{ entry.bibtex }}</code></pre>{% endif %}
+    {% endif %}
+  </article>
+{% endblock %}

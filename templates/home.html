@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block layout %}home{% endblock %}
+{% macro link(id, label) %}
+  {% if profile[id] %}
+    <a href="{{ profile[id] }}" aria-label="{{ label }}" title="{{ label }}">{{ caller() }}</a>
+  {% else %}
+    <button type="button" aria-label="{{ label }}" title="{{ label }}" data-message="{{ label }} not yet available.">{{ caller() }}</button>
+  {% endif %}
+{% endmacro %}
+{% block content %}
+  <main>
+    <img class="avatar" src="{{ profile.avatar }}" alt="{{ profile.name }}'s avatar">
+    <h1>{{ profile.name }}</h1>
+    {% if profile.bio %}<div class="bio">{{ profile.bio }}</div>{% endif %}
+    {% if profile.email %}
+      <a class="email" href="mailto:{{ profile.email }}">
+        {% include 'icons/email.svg' %}
+        <span>{{ profile.email }}</span>
+      </a>
+    {% endif %}
+    <nav class="links" aria-label="CV and social profiles">
+      {% for id in profile.social %}
+        {% call link(id, profile.labels[id]) %}{% include 'icons/' ~ id ~ '.svg' %}{% endcall %}
+      {% endfor %}
+    </nav>
+    <nav class="sections" aria-label="Academic sections">
+      <a href="papers/index.html">Paper</a>
+      <a href="data/index.html">Data</a>
+      {% call link('blog', profile.labels.blog) %}{{ profile.labels.blog }}{% endcall %}
+    </nav>
+    <p id="notice" role="status"></p>
+  </main>
+  <script>
+    const notice = document.querySelector('#notice');
+    const buttons = document.querySelectorAll('[data-message]');
+    for (const button of buttons) {
+      button.setAttribute('aria-controls', 'notice');
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') === 'false';
+        for (const item of buttons) item.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-expanded', String(open));
+        notice.textContent = open ? button.dataset.message : '';
+      });
+    }
+  </script>
+{% endblock %}

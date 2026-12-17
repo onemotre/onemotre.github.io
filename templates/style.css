@@ -1,0 +1,128 @@
+:root {
+  --ink: #193757;
+  --blue: #305f8d;
+  --line: #c2d9eb;
+  --sky: #e9f4fc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7fbff;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.home {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 48px 20px;
+}
+.home main {
+  width: min(100%, 552px);
+  text-align: left;
+  position: relative;
+}
+.avatar {
+  display: block;
+  width: 160px;
+  border: 4px solid white;
+  border-radius: 50%;
+  outline: 1px solid #96c7ed;
+}
+h1 {
+  margin: 16px 0 18px;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+p { margin: 0; }
+.home h1 { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.bio { line-height: 1.6; color: #2d4966; }
+.bio p { text-wrap: pretty; }
+.bio p + p { margin-top: 14px; }
+.bio a { color: var(--blue); text-decoration-color: #89b8e0; }
+.bio a:hover { text-decoration-color: currentColor; }
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 100%;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.email svg { width: 18px; flex: none; }
+a { text-decoration: none; color: inherit; }
+.email:hover, .bio a, .publication a:not(.sections a):hover { text-decoration-line: underline; text-underline-offset: 4px; }
+button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #467eb4; outline-offset: 4px; }
+nav, .links > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home nav { justify-content: flex-start; }
+.links {
+  gap: 4px;
+  margin: 16px 0 20px;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+}
+.links > * { min-width: 44px; height: 44px; padding-right: 14px; justify-content: flex-start; color: #294f78; }
+.links svg { width: 30px; fill: currentColor; }
+.links .rednote { width: 40px; }
+.links > :hover, .links > [aria-expanded="true"] { color: #447fb7; }
+.sections { gap: 12px; }
+.sections > * {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #cfe3f4;
+  border-radius: 7px;
+  background: var(--sky);
+  color: #234e79;
+}
+.home .sections > * { padding: 6px 18px; }
+.sections > :hover { background: #d9ecfc; }
+.sections button[aria-expanded="true"] { background: var(--blue); color: white; }
+#notice { position: absolute; width: 100%; top: 100%; padding: 14px 0; font-size: 14px; color: #4d6785; }
+.publication { margin: auto; max-width: 764px; padding: 0 22px 64px; line-height: 1.7; }
+.publication header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px 0;
+  margin-bottom: 42px;
+  border-bottom: 1px solid var(--line);
+}
+.publication header > a { font-weight: 700; font-size: 1.2em; }
+.publication header nav { gap: 20px; }
+.publication main a:not(.sections a) { color: var(--blue); }
+.publication article h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); }
+.publication h2 { font-size: 1.35rem; margin: 28px 0 8px; line-height: 1.35; }
+.publication .meta { color: #506885; margin: 6px 0 12px; font-size: .95em; }
+.publication .sections { justify-content: start; flex-wrap: wrap; margin: 24px 0; }
+.publication p + p { margin-top: 12px; }
+.publication figure { margin: 24px 0; }
+.publication img { max-width: 100%; }
+.publication pre { white-space: pre-wrap; background: var(--sky); padding: 18px; border-radius: 7px; }
+.entry { padding: 24px 0; border-top: 1px solid var(--line); }
+.entry h2 { margin-top: 0; }
+@media (max-width: 768px) {
+  body { font-size: .95rem; }
+  h1 { font-size: 2rem; }
+  .avatar { width: 136px; }
+  .links svg { width: 24px; }
+  .links .rednote { width: 34px; }
+}
+@media (max-height: 620px) {
+  .home { padding: 24px 18px 52px; }
+  .links { margin: 14px 0; }
+}
